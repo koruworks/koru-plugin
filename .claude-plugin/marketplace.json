@@ -1,0 +1,30 @@
+{
+  "name": "koru",
+  "owner": {
+    "name": "Koru",
+    "email": "hello@koru.do"
+  },
+  "metadata": {
+    "description": "The Koru plugin: your Koru notes, documents and tasks in Claude."
+  },
+  "plugins": [
+    {
+      "name": "koru",
+      "source": "./plugins/koru",
+      "description": "Read, write and organise your Koru notes, documents and tasks from chat.",
+      "version": "1.0.0",
+      "author": { "name": "Koru", "email": "hello@koru.do" },
+      "homepage": "https://www.koru.do/en/developers/mcp",
+      "repository": "https://github.com/koruworks/koru-plugin",
+      "license": "MPL-2.0",
+      "category": "productivity",
+      "strict": false,
+      "mcpServers": {
+        "koru": {
+          "type": "http",
+          "url": "https://mcp.koru.do/mcp"
+        }
+      }
+    }
+  ]
+}

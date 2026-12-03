@@ -1,0 +1,9 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "koru": {
+      "type": "streamable-http",
+      "url": "https://mcp.koru.do/mcp"
+    }
+  }
+}
