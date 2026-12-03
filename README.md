@@ -26,16 +26,15 @@ read-only.
 | Codex | `codex plugin marketplace add koruworks/koru-plugin`, then `codex plugin add koru@koru`. |
 | Claude Code | `/plugin marketplace add koruworks/koru-plugin`, then `/plugin install koru@koru`. |
 | Claude.ai, ChatGPT developer mode, any MCP client | Add a custom connector with the URL `https://mcp.koru.do/mcp`. |
-| Rakazo | Integrations, +, From GitHub: `https://github.com/koruworks/koru-plugin/tree/main/plugins/koru`. |
+| Rakazo | Integrations, +, From GitHub: `https://github.com/koruworks/koru-plugin`. |
 
 ## Layout
 
 ```
-plugins/koru/                 the plugin (Agent Plugins format, agent-plugins.org 1.0.0)
-  plugin.json                 identity, plus OpenAI's listing and review details
-  mcp.json                    the hosted MCP server
-  skills/                     koru-get-started, koru-capture, koru-find-and-update
-  assets/                     logo and composer icon
+plugin.json                        identity, plus OpenAI's listing and review details (Agent Plugins format, agent-plugins.org 1.0.0)
+mcp.json                           the hosted MCP server
+skills/                            koru-get-started, koru-capture, koru-find-and-update
+assets/                            logo and composer icon
 .agents/plugins/marketplace.json   marketplace for Codex and ChatGPT workspace import
 .claude-plugin/marketplace.json    marketplace for Claude Code (declares the server itself)
 scripts/package.py                 builds dist/koru-<version>.zip for the OpenAI portal
@@ -48,7 +47,7 @@ documents.
 
 ## Releasing
 
-1. Change `plugins/koru`, raise `version` in `plugin.json` and in
+1. Change the plugin, raise `version` in `plugin.json` and in
    `.claude-plugin/marketplace.json`.
 2. `python scripts/package.py` and upload `dist/koru-<version>.zip` as a new
    version in the OpenAI plugin portal.

@@ -8,7 +8,7 @@
       "name": "koru",
       "source": {
         "source": "local",
-        "path": "./plugins/koru"
+        "path": "./"
       },
       "policy": {
         "installation": "AVAILABLE",

@@ -10,7 +10,7 @@
   "plugins": [
     {
       "name": "koru",
-      "source": "./plugins/koru",
+      "source": "./",
       "description": "Read, write and organise your Koru notes, documents and tasks from chat.",
       "version": "1.0.0",
       "author": { "name": "Koru", "email": "hello@koru.do" },
