@@ -1,9 +1,9 @@
 # Koru plugin
 
 Your [Koru](https://www.koru.do) notes, documents and tasks in ChatGPT, Codex,
-Claude and other AI assistants. The plugin connects to Koru's hosted MCP server
-at `https://mcp.koru.do/mcp` and adds a few skills that teach the assistant how
-to use it well.
+Claude, Antigravity and other AI assistants. The plugin connects to Koru's
+hosted MCP server at `https://mcp.koru.do/mcp` and adds a few skills that
+teach the assistant how to use it well.
 
 Nothing in this repository runs on your machine. The assistant calls Koru's
 server, and you sign in with your Koru account (OAuth) when you connect. Koru
@@ -25,6 +25,7 @@ read-only.
 | ChatGPT | Find **Koru** in the plugin directory once it is published. A workspace admin can also import this repository under Admin console, Plugins, Add, Import marketplace. |
 | Codex | `codex plugin marketplace add koruworks/koru-plugin`, then `codex plugin add koru@koru`. |
 | Claude Code | `/plugin marketplace add koruworks/koru-plugin`, then `/plugin install koru@koru`. |
+| Antigravity | `git clone https://github.com/koruworks/koru-plugin`, then `agy plugin install <path to the clone>`. Sign in under `/plugin`, Installed, koru. |
 | Claude.ai, ChatGPT developer mode, any MCP client | Add a custom connector with the URL `https://mcp.koru.do/mcp`. |
 | Rakazo | Integrations, +, From GitHub: `https://github.com/koruworks/koru-plugin`. |
 
@@ -33,6 +34,7 @@ read-only.
 ```
 plugin.json                        identity, plus OpenAI's listing and review details (Agent Plugins format, agent-plugins.org 1.0.0)
 mcp.json                           the hosted MCP server
+mcp_config.json                    the same server for Antigravity, which reads this file unless its Agent Plugins support is on
 skills/                            koru-get-started, koru-capture, koru-find-and-update
 assets/                            logo and composer icon
 .agents/plugins/marketplace.json   marketplace for Codex and ChatGPT workspace import
@@ -44,6 +46,10 @@ scripts/package.py                 builds dist/koru-<version>.zip for the OpenAI
 Koru's OAuth server from the MCP endpoint (protected resource metadata), and
 Koru supports both dynamic client registration and client ID metadata
 documents.
+
+`mcp_config.json` repeats the server for Antigravity, whose native plugin
+format reads it instead of `mcp.json`. Change the two together. It has no
+`type`: Antigravity takes the transport from `url`.
 
 ## Releasing
 
