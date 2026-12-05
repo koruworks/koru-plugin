@@ -1,0 +1,21 @@
+{
+  "name": "koru",
+  "displayName": "Koru",
+  "description": "Read, write and organise your Koru notes, documents and tasks from chat.",
+  "version": "1.0.0",
+  "logo": "assets/logo.png",
+  "suggestedPrompts": [
+    "Turn this conversation into a Koru page.",
+    "What tasks are still open in Koru?",
+    "Find my Koru notes about the product launch."
+  ],
+  "author": {
+    "name": "Koru",
+    "email": "hello@koru.do",
+    "url": "https://www.koru.do"
+  },
+  "homepage": "https://www.koru.do/en/developers/mcp",
+  "repository": "https://github.com/koruworks/koru-plugin",
+  "license": "MPL-2.0",
+  "keywords": ["koru", "notes", "documents", "tasks", "wiki", "knowledge-base", "productivity"]
+}
