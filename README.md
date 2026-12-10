@@ -35,7 +35,7 @@ up by hand from the Welcome page in Koru, not this plugin. See
 | Where | How |
 | --- | --- |
 | Grok Build | `grok plugin install koruworks/koru-plugin`, then `grok mcp login koru` to sign in. |
-| Claude Code | `/plugin marketplace add koruworks/koru-plugin`, then `/plugin install koru@koru`. |
+| Claude Code | `/plugin install koru --marketplace koruworks/koru-plugin`. On versions before 2.1.275: `/plugin marketplace add koruworks/koru-plugin`, then `/plugin install koru@koru`. |
 | Codex | `codex plugin marketplace add koruworks/koru-plugin`, then `codex plugin add koru@koru`. |
 | ChatGPT | Find **Koru** in the plugin directory once it is published. A workspace admin can also import this repository under Admin console, Plugins, Add, Import marketplace. |
 | Cursor | Find **Koru** in the Cursor Marketplace once it is published. |
@@ -70,20 +70,34 @@ Privacy policy: <https://www.koru.do/en/privacy>. Terms:
 ```
 plugin.json                        identity, plus OpenAI's listing and review details (Agent Plugins format, agent-plugins.org 1.0.0)
 mcp.json                           the hosted MCP server, for Agent Plugins readers (Codex, ChatGPT)
-.mcp.json                          the same server, for Claude Code and Grok Build
+.mcp.json                          the same server, for Grok Build
 mcp_config.json                    the same server for Antigravity
-.claude-plugin/plugin.json         Claude Code's manifest
-.claude-plugin/marketplace.json    marketplace for Claude Code
+.claude-plugin/marketplace.json    marketplace for Claude Code; its one plugin is the claude/ folder
+claude/                            the plugin as Claude reads it: its manifest and README, plus copies made by scripts/sync_claude.py
 .grok-plugin/plugin.json           Grok Build's manifest, read by xAI's plugin catalog
 .agents/plugins/marketplace.json   marketplace for Codex and ChatGPT workspace import
 .antigravity-plugin/plugin.json    Antigravity's own manifest: display name, logo and suggested prompts
 skills/                            koru-get-started, koru-capture, koru-find-and-update
-assets/                            logo, composer icon, and logo-plate.png (the logo on a white square, for directories that ask for a background plate)
+assets/                            logo, composer icon, and the logo on a white square for directories that ask for a background plate
 scripts/package.py                 builds dist/koru-<version>.zip for the OpenAI portal
+scripts/sync_claude.py             refreshes the copies in claude/
 ```
 
 The server's address is in four files because each client reads a different
-one. Change them together.
+one. Change them together, then run `python scripts/sync_claude.py`.
+
+**Claude reads only `claude/`.** The Claude plugin directory scans every file
+in the folder it is given. It refuses a folder that holds a script, or a
+manifest that names an image file, unless the publisher is a Verified
+organization, and the root has both for other clients. So the Claude
+submission names `claude` as its plugin path, and the Claude Code marketplace
+entry points there too. In that folder only `.claude-plugin/plugin.json` and
+`README.md` are written by hand. The skills, the server file, the license and
+the icon are copies of `skills/`, `.mcp.json`, `LICENSE` and the logo, made
+by `python scripts/sync_claude.py`; never edit them there.
+`python scripts/sync_claude.py --check` exits 1 when a copy is out of date.
+The directory shows `claude/README.md` as the listing's description.
+`claude plugin validate ./claude --profile directory --strict` passes.
 
 `mcp.json` and `.mcp.json` declare no authentication settings on purpose:
 clients discover Koru's OAuth server from the MCP endpoint (protected resource
@@ -94,7 +108,7 @@ use their client ID metadata documents.
 **Grok Build reads the root `plugin.json` first.** It finds no `mcpServers`
 there and falls back to `.mcp.json`. xAI's catalog tooling reads
 `.grok-plugin/plugin.json` instead, so keep the two descriptions consistent.
-`grok plugin validate .` and `claude plugin validate .` both pass.
+`grok plugin validate .` passes.
 
 **Antigravity reads its own two files.** `.antigravity-plugin/plugin.json`
 takes precedence over `plugin.json`, because the Agent Plugins schema allows
@@ -108,13 +122,15 @@ together. `agy plugin validate .` passes with three warnings that
 ## Releasing
 
 1. Change the plugin, raise `version` in `plugin.json`,
-   `.claude-plugin/plugin.json`, `.claude-plugin/marketplace.json`,
+   `claude/.claude-plugin/plugin.json`, `.claude-plugin/marketplace.json`,
    `.grok-plugin/plugin.json` and `.antigravity-plugin/plugin.json`.
-2. `python scripts/package.py` and upload `dist/koru-<version>.zip` as a new
+2. `python scripts/sync_claude.py`, and commit what it changed in `claude/`.
+   The Claude directory picks up new commits on `main` by itself.
+3. `python scripts/package.py` and upload `dist/koru-<version>.zip` as a new
    version in the OpenAI plugin portal.
-3. Grok Build's marketplace moves its pin to a new commit by itself once the
+4. Grok Build's marketplace moves its pin to a new commit by itself once the
    version changes.
-4. Tool changes on the server need no new release: clients list tools from the
+5. Tool changes on the server need no new release: clients list tools from the
    server.
 
 ## License

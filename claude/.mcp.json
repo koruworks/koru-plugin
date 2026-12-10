@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "koru": {
+      "type": "http",
+      "url": "https://mcp.koru.do/mcp"
+    }
+  }
+}
