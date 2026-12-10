@@ -1,6 +1,6 @@
 ---
 name: koru-find-and-update
-description: Find Koru documents and tasks, summarise them, and change existing pages safely. Use when the person asks what is in their Koru notes, what tasks are open or due, or asks to add to, tick off, reword or reorganise something in an existing Koru page.
+description: Find Koru documents, summarise them, and change existing pages safely. Use when the person asks what is in their Koru notes, or asks to add to, reword or reorganise something in an existing Koru page.
 ---
 
 # Find and update Koru pages
@@ -11,8 +11,6 @@ description: Find Koru documents and tasks, summarise them, and change existing 
   them). It returns matching blocks with their document; group them by document
   when you answer.
 - **By place:** `list_documents` is a workspace's tree of pages.
-- **Open tasks:** `list_tasks`. Report each task with its document and due date.
-  Do not list tasks that are done unless asked.
 - **Reading:** `read_document` returns every block with its `node_id`, its
   `content` and the document's `revision`.
 - **Showing:** when the person wants to see a page, call `show_document` so it
@@ -32,9 +30,7 @@ arguments and follow it.
    `expected`.
 3. Address blocks by `node_id` and place new blocks with `parent_id` and
    `after_node_id`. Never use numeric positions, never invent a UUID.
-4. To tick off a task: `set_done` with `done: true` on that block. If the
-   catalog offers `update_task`, it can do the same from a `list_tasks` row.
-5. Change only what was asked. `remove` deletes a block and everything under
+4. Change only what was asked. `remove` deletes a block and everything under
    it, so remove only what the person named.
 
 ## When it fails

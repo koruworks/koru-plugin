@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "koru",
-  "version": "1.0.0",
-  "description": "Read, write and organise your Koru notes, documents and tasks from chat.",
+  "version": "1.1.0",
+  "description": "Read, write and organise your Koru notes and documents from chat.",
   "author": {
     "name": "Koru",
     "email": "hello@koru.do",
@@ -11,13 +11,13 @@
   "homepage": "https://www.koru.do/en/developers/mcp",
   "repository": "https://github.com/koruworks/koru-plugin",
   "license": "MPL-2.0",
-  "keywords": ["koru", "notes", "documents", "tasks", "wiki", "knowledge-base", "productivity"],
+  "keywords": ["koru", "koru notes", "koru documents", "koru mcp", "koru cloud"],
   "extensions": {
     "com.openai": {
       "interface": {
         "displayName": "Koru",
-        "shortDescription": "Your notes, docs and tasks",
-        "longDescription": "Koru is a workspace for notes, documents and tasks. Connect your Koru account to search your workspaces, read and summarise documents, see what tasks are open, save a conversation as a new page, and edit existing pages, all from chat. Documents you open are shown inside the conversation. Koru only reaches the workspaces your connected account can open, and you can connect it read-only.",
+        "shortDescription": "Your Koru notes and documents",
+        "longDescription": "Koru is a workspace for notes and documents. Connect your Koru account to search your workspaces, read and summarise documents, save a conversation as a new page, and edit existing pages, all from chat. Documents you open are shown inside the conversation. Koru only reaches the Koru Cloud workspaces you approve when you connect, and you can connect it read-only.",
         "developerName": "Koru",
         "category": "Productivity",
         "capabilities": ["Interactive", "Read", "Write"],
@@ -27,7 +27,7 @@
         "termsOfServiceURL": "https://www.koru.do/en/terms",
         "defaultPrompt": [
           "Turn this conversation into a Koru page.",
-          "What tasks are still open in Koru?",
+          "Summarise my Koru page about the product launch.",
           "Find my Koru notes about the product launch."
         ],
         "brandColor": "#459BAB",
@@ -52,22 +52,22 @@
               "expected_behavior": "Shows the \"Product launch plan\" document inside the conversation and summarises the decisions it records, without inventing any."
             },
             {
-              "description": "List open tasks",
-              "prompt": "What tasks are still open in Koru?",
-              "tools_triggered": "list_workspaces, list_tasks",
-              "expected_behavior": "Lists the unfinished tasks in the test workspace with their documents and due dates, and leaves out tasks that are done."
+              "description": "Search across workspaces",
+              "prompt": "Which of my Koru pages mention the venue?",
+              "tools_triggered": "list_workspaces, search_documents",
+              "expected_behavior": "Lists the documents in the test workspace that mention the venue, grouped by document, including \"Product launch plan\"."
             },
             {
               "description": "Save a new page",
-              "prompt": "Make a Koru page called Trip packing list with three tasks: passport, phone charger and sunscreen.",
+              "prompt": "Make a Koru page called Trip packing list with three items: passport, phone charger and sunscreen.",
               "tools_triggered": "list_workspaces, create_document",
-              "expected_behavior": "Creates a document titled \"Trip packing list\" containing the three items as tasks, and confirms it was saved."
+              "expected_behavior": "Creates a document titled \"Trip packing list\" containing the three items, and confirms it was saved."
             },
             {
-              "description": "Complete a task in an existing page",
-              "prompt": "In my Product launch plan, mark Book the venue as done.",
+              "description": "Add to an existing page",
+              "prompt": "In my Product launch plan, add a line under Decisions saying the launch moves to Thursday.",
               "tools_triggered": "search_documents, read_document, edit_document",
-              "expected_behavior": "Finds the \"Book the venue\" task in \"Product launch plan\", marks it done, and confirms the change. No other content changes."
+              "expected_behavior": "Finds \"Product launch plan\", adds that one line in the Decisions section, and confirms the change. No other content changes."
             }
           ],
           "negative": [
@@ -89,7 +89,7 @@
         "commerce_description": "Koru does not sell products or process payments through this plugin."
       },
       "publication": {
-        "release_notes": "First release: search, read and show Koru documents, list open tasks, create pages and edit them."
+        "release_notes": "Adds Grok Build and Claude Code plugin manifests, and a root .mcp.json for clients that read it. Listing copy now covers notes and documents."
       }
     }
   }

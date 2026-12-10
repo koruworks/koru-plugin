@@ -1,70 +1,121 @@
 # Koru plugin
 
-Your [Koru](https://www.koru.do) notes, documents and tasks in ChatGPT, Codex,
-Claude, Antigravity and other AI assistants. The plugin connects to Koru's
-hosted MCP server at `https://mcp.koru.do/mcp` and adds a few skills that
-teach the assistant how to use it well.
+Your [Koru](https://www.koru.do) notes and documents in Grok Build, ChatGPT,
+Codex, Claude Code, Antigravity and other AI assistants. The plugin connects
+to Koru's hosted MCP server at `https://mcp.koru.do/mcp` and adds a few skills
+that teach the assistant how to use it well.
 
 Nothing in this repository runs on your machine. The assistant calls Koru's
-server, and you sign in with your Koru account (OAuth) when you connect. Koru
-only reaches the workspaces your account can open, and you can connect it
-read-only.
+server, and you sign in with your Koru account (OAuth) when you connect.
+
+## What you need
+
+- **A Koru account with Koru Cloud.** Connecting an assistant needs Koru Cloud
+  on your account.
+- **Workspaces that sync with Koru Cloud.** The assistant reaches only the
+  Koru Cloud workspaces you approve when you sign in. Workspaces that stay on
+  your devices are never reachable through this plugin.
+- **Read or Read & edit.** You choose when you sign in. A read-only connection
+  is never offered an editing tool.
+
+Already use the Koru desktop app and want an assistant on the same computer to
+reach every local workspace instead? That is Koru's built-in MCP server, set
+up by hand from the Welcome page in Koru, not this plugin. See
+<https://www.koru.do/en/developers/mcp>.
 
 ## What it can do
 
 - Find notes and documents by topic, and summarise them.
-- Show a document inside the conversation.
-- List open tasks and their due dates.
+- Show a document inside the conversation (in assistants that can show one).
 - Save a conversation, plan or list as a new Koru page.
-- Edit existing pages: add to them, tick off tasks, fix a line.
+- Edit existing pages: add to them, reword a paragraph, fix a line.
 
 ## Install
 
 | Where | How |
 | --- | --- |
-| ChatGPT | Find **Koru** in the plugin directory once it is published. A workspace admin can also import this repository under Admin console, Plugins, Add, Import marketplace. |
-| Codex | `codex plugin marketplace add koruworks/koru-plugin`, then `codex plugin add koru@koru`. |
+| Grok Build | `grok plugin install koruworks/koru-plugin`, then `grok mcp login koru` to sign in. |
 | Claude Code | `/plugin marketplace add koruworks/koru-plugin`, then `/plugin install koru@koru`. |
+| Codex | `codex plugin marketplace add koruworks/koru-plugin`, then `codex plugin add koru@koru`. |
+| ChatGPT | Find **Koru** in the plugin directory once it is published. A workspace admin can also import this repository under Admin console, Plugins, Add, Import marketplace. |
 | Antigravity | `agy plugin install https://github.com/koruworks/koru-plugin`, then sign in under `/plugin`, Installed, koru. |
 | Claude.ai, ChatGPT developer mode, any MCP client | Add a custom connector with the URL `https://mcp.koru.do/mcp`. |
 | Rakazo | Integrations, +, From GitHub: `https://github.com/koruworks/koru-plugin`. |
+
+## Network addresses and credentials
+
+The plugin ships one remote MCP server and three skills. It has no hooks,
+commands, agents, LSP servers or scripts that run on your machine.
+
+| Address | Why |
+| --- | --- |
+| `https://mcp.koru.do/mcp` | The MCP server: every tool call. |
+| `https://mcp.koru.do/.well-known/oauth-protected-resource/mcp` | Tells the assistant which sign-in server to use. |
+| `https://mcp.koru.do/v1/image-uploads/…` | Only when the assistant adds an image to a page: the image bytes are uploaded here. |
+| `https://us.api.koru.do/.well-known/oauth-authorization-server` | Sign-in server metadata. |
+| `https://us.api.koru.do/oauth/register`, `/oauth/authorize`, `/oauth/token`, `/oauth/revoke` | OAuth sign-in, token refresh and sign-out. |
+| `https://www.koru.do/en/account/connections/authorize` | The page in your browser where you sign in and choose workspaces and access. |
+
+**Credentials:** an OAuth access token issued to the assistant when you sign
+in, kept by the assistant. No API key, password or environment variable is
+read or stored by the plugin. Revoke a connection at any time from your Koru
+account's connections page.
+
+Privacy policy: <https://www.koru.do/en/privacy>. Terms:
+<https://www.koru.do/en/terms>.
 
 ## Layout
 
 ```
 plugin.json                        identity, plus OpenAI's listing and review details (Agent Plugins format, agent-plugins.org 1.0.0)
-mcp.json                           the hosted MCP server
+mcp.json                           the hosted MCP server, for Agent Plugins readers (Codex, ChatGPT)
+.mcp.json                          the same server, for Claude Code and Grok Build
 mcp_config.json                    the same server for Antigravity
+.claude-plugin/plugin.json         Claude Code's manifest
+.claude-plugin/marketplace.json    marketplace for Claude Code
+.grok-plugin/plugin.json           Grok Build's manifest, read by xAI's plugin catalog
+.agents/plugins/marketplace.json   marketplace for Codex and ChatGPT workspace import
 .antigravity-plugin/plugin.json    Antigravity's own manifest: display name, logo and suggested prompts
 skills/                            koru-get-started, koru-capture, koru-find-and-update
 assets/                            logo and composer icon
-.agents/plugins/marketplace.json   marketplace for Codex and ChatGPT workspace import
-.claude-plugin/marketplace.json    marketplace for Claude Code (declares the server itself)
 scripts/package.py                 builds dist/koru-<version>.zip for the OpenAI portal
 ```
 
-`mcp.json` declares no authentication settings on purpose: clients discover
-Koru's OAuth server from the MCP endpoint (protected resource metadata), and
-Koru supports both dynamic client registration and client ID metadata
-documents.
+The server's address is in four files because each client reads a different
+one. Change them together.
+
+`mcp.json` and `.mcp.json` declare no authentication settings on purpose:
+clients discover Koru's OAuth server from the MCP endpoint (protected resource
+metadata), and Koru supports both dynamic client registration and client ID
+metadata documents. Grok Build registers dynamically; Claude Code and Codex
+use their client ID metadata documents.
+
+**Grok Build reads the root `plugin.json` first.** It finds no `mcpServers`
+there and falls back to `.mcp.json`. xAI's catalog tooling reads
+`.grok-plugin/plugin.json` instead, so keep the two descriptions consistent.
+`grok plugin validate .` and `claude plugin validate .` both pass.
 
 **Antigravity reads its own two files.** `.antigravity-plugin/plugin.json`
 takes precedence over `plugin.json`, because the Agent Plugins schema allows
 no `logo` or `suggestedPrompts`, and with a native manifest Antigravity
 takes servers from `mcp_config.json`, not `mcp.json`. Change each pair
-together. `agy plugin validate .` passes; `--strict` fails only on its two
-warnings that `plugin.json` and `mcp.json` are ignored, which is the point.
+together. `agy plugin validate .` passes with three warnings that
+`plugin.json`, `mcp.json` and `.mcp.json` are ignored, which is the point.
 `mcp_config.json` has no `type`: Antigravity takes the transport from
 `url`.
 
 ## Releasing
 
 1. Change the plugin, raise `version` in `plugin.json`,
-   `.antigravity-plugin/plugin.json` and `.claude-plugin/marketplace.json`.
+   `.claude-plugin/plugin.json`, `.claude-plugin/marketplace.json`,
+   `.grok-plugin/plugin.json` and `.antigravity-plugin/plugin.json`.
 2. `python scripts/package.py` and upload `dist/koru-<version>.zip` as a new
    version in the OpenAI plugin portal.
-3. Tool changes on the server need no new ZIP: OpenAI rescans the server.
+3. Grok Build's marketplace moves its pin to a new commit by itself once the
+   version changes.
+4. Tool changes on the server need no new release: clients list tools from the
+   server.
 
 ## License
 
-MPL-2.0, like Koru.
+This repository is licensed under MPL-2.0.

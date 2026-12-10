@@ -5,8 +5,8 @@ description: Set up and check the Koru connection, and explain what Koru can do 
 
 # Get started with Koru
 
-Koru is the person's workspace for notes, documents and tasks. These tools reach
-only the workspaces their connected Koru account can open.
+Koru is the person's workspace for notes and documents. These tools reach only
+the Koru Cloud workspaces the person approved when they connected.
 
 ## 1. Check the connection
 
@@ -17,8 +17,9 @@ Call `list_workspaces`.
 - **The Koru tools are missing, or a call is refused as unauthorized:** ask the
   person to connect Koru (the Connect button on the Koru plugin) and sign in
   with their Koru account, then try again. Do not guess ids or invent results.
-- **It answers with no workspaces:** the account has none yet. Tell the person
-  to open Koru (https://www.koru.do) once to create one.
+- **It answers with no workspaces:** this connection reaches no Koru Cloud
+  workspace yet. Tell the person to turn on Cloud sync for a Profile in the Koru
+  desktop app, or to reconnect Koru and approve the Profile they want.
 
 ## 2. Say what they can do
 
@@ -27,9 +28,8 @@ tool names:
 
 - Find notes and documents by topic, and summarise them.
 - Open a document right here in the chat.
-- See which tasks are still open, and when they are due.
 - Save this conversation, a plan or a list as a new Koru page.
-- Change an existing page: add a section, tick off a task, fix a line.
+- Change an existing page: add a section, reword a paragraph, fix a line.
 
 ## 3. Before the first change
 

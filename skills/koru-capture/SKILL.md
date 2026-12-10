@@ -1,6 +1,6 @@
 ---
 name: koru-capture
-description: Save a conversation, plan, meeting notes, checklist or draft as a new Koru page. Use when the person asks to save, capture, write up or keep something in Koru, or to turn the chat into a document or a task list.
+description: Save a conversation, plan, meeting notes, list or draft as a new Koru page. Use when the person asks to save, capture, write up or keep something in Koru, or to turn the chat into a document.
 ---
 
 # Capture into a Koru page
@@ -12,7 +12,6 @@ description: Save a conversation, plan, meeting notes, checklist or draft as a n
 2. **Read the contract once.** If you have not yet this conversation, call
    `get_documentation` with no arguments.
 3. **Shape the content before writing.** Decide the title and the blocks:
-   - Action items become `task` blocks, never paragraphs that start with "[ ]".
    - Prose becomes `paragraph` blocks, one per paragraph.
    - Code becomes a `code` block.
    - Put the decisions and next steps first; leave out chat filler.
@@ -26,8 +25,6 @@ description: Save a conversation, plan, meeting notes, checklist or draft as a n
      follow up with one `edit_document` call that applies `set_heading` to the
      paragraphs that should be headings, using the `created` ids and the
      returned `revision`.
-   - Due dates and priorities are attributes, set afterwards with
-     `edit_document` (`set_attribute` with `koru.due` or `koru.priority`).
 5. **Show it.** Call `show_document` with the `workspace_id` and the new
    `document_id` so the person sees the page, and say in one line what was
    saved and where.
