@@ -38,6 +38,7 @@ up by hand from the Welcome page in Koru, not this plugin. See
 | Claude Code | `/plugin marketplace add koruworks/koru-plugin`, then `/plugin install koru@koru`. |
 | Codex | `codex plugin marketplace add koruworks/koru-plugin`, then `codex plugin add koru@koru`. |
 | ChatGPT | Find **Koru** in the plugin directory once it is published. A workspace admin can also import this repository under Admin console, Plugins, Add, Import marketplace. |
+| Cursor | Find **Koru** in the Cursor Marketplace once it is published. |
 | Antigravity | `agy plugin install https://github.com/koruworks/koru-plugin`, then sign in under `/plugin`, Installed, koru. |
 | Claude.ai, ChatGPT developer mode, any MCP client | Add a custom connector with the URL `https://mcp.koru.do/mcp`. |
 | Rakazo | Integrations, +, From GitHub: `https://github.com/koruworks/koru-plugin`. |
@@ -77,7 +78,7 @@ mcp_config.json                    the same server for Antigravity
 .agents/plugins/marketplace.json   marketplace for Codex and ChatGPT workspace import
 .antigravity-plugin/plugin.json    Antigravity's own manifest: display name, logo and suggested prompts
 skills/                            koru-get-started, koru-capture, koru-find-and-update
-assets/                            logo and composer icon
+assets/                            logo, composer icon, and logo-plate.png (the logo on a white square, for directories that ask for a background plate)
 scripts/package.py                 builds dist/koru-<version>.zip for the OpenAI portal
 ```
 
