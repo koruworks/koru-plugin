@@ -21,7 +21,7 @@ server, and you sign in with your Koru account (OAuth) when you connect.
 Already use the Koru desktop app and want an assistant on the same computer to
 reach every local workspace instead? That is Koru's built-in MCP server, set
 up by hand from the Welcome page in Koru, not this plugin. See
-<https://www.koru.do/en/developers/mcp>.
+<https://www.koru.do/developers/mcp>.
 
 ## What it can do
 
@@ -62,8 +62,8 @@ in, kept by the assistant. No API key, password or environment variable is
 read or stored by the plugin. Revoke a connection at any time from your Koru
 account's connections page.
 
-Privacy policy: <https://www.koru.do/en/privacy>. Terms:
-<https://www.koru.do/en/terms>.
+Privacy policy: <https://www.koru.do/privacy>. Terms:
+<https://www.koru.do/terms>.
 
 ## Layout
 

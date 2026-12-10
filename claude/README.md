@@ -48,10 +48,10 @@ connections page.
 
 ## More
 
-- Documentation: <https://www.koru.do/en/developers/mcp>
-- Support: <https://www.koru.do/en/contact>
-- Privacy policy: <https://www.koru.do/en/privacy>
-- Terms: <https://www.koru.do/en/terms>
+- Documentation: <https://www.koru.do/developers/mcp>
+- Support: <https://www.koru.do/contact>
+- Privacy policy: <https://www.koru.do/privacy>
+- Terms: <https://www.koru.do/terms>
 - Other assistants (ChatGPT, Codex, Grok Build, Cursor, Antigravity):
   <https://github.com/koruworks/koru-plugin>
 
