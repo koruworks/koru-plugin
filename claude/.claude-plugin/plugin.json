@@ -5,7 +5,6 @@
   "description": "Find, read, create and edit your Koru notes and documents from chat, through Koru's hosted MCP server. Needs Koru Cloud, and reaches only the Cloud workspaces you approve when you connect.",
   "author": {
     "name": "Koru",
-    "email": "hello@koru.do",
     "url": "https://www.koru.do"
   },
   "homepage": "https://www.koru.do",
