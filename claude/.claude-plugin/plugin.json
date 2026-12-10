@@ -16,9 +16,12 @@
   "license": "MPL-2.0",
   "keywords": [
     "koru",
-    "koru notes",
-    "koru documents",
-    "koru mcp",
-    "koru cloud"
+    "notes",
+    "note-taking",
+    "documents",
+    "knowledge-base",
+    "search",
+    "productivity",
+    "mcp"
   ]
 }

@@ -11,7 +11,7 @@
   "homepage": "https://www.koru.do",
   "repository": "https://github.com/koruworks/koru-plugin",
   "license": "MPL-2.0",
-  "keywords": ["koru", "koru notes", "koru documents", "koru mcp", "koru cloud"],
+  "keywords": ["koru", "notes", "note-taking", "documents", "knowledge-base", "search", "productivity", "mcp"],
   "extensions": {
     "com.openai": {
       "interface": {
