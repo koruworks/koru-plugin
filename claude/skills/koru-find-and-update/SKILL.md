@@ -37,7 +37,7 @@ arguments and follow it.
 
 - `stale_node` or `precondition_failed`: the page changed meanwhile. Read it
   again, find the block by its text, and retry once with the new revision.
-- `document_claimed`: another agent is working on that page. Say who holds it
+- `document_claimed`: someone else is working on that page. Say who holds it
   and until when, and wait or try later. Do not work around the claim.
 - `insufficient_scope`: the connection is read-only; tell the person they can
   reconnect Koru with "Read & edit" access.

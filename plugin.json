@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "koru",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Read, write and organise your Koru notes and documents from chat.",
   "author": {
     "name": "Koru",

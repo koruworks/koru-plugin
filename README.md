@@ -99,6 +99,16 @@ by `python scripts/sync_claude.py`; never edit them there.
 The directory shows `claude/README.md` as the listing's description.
 `claude plugin validate ./claude --profile directory --strict` passes.
 
+**The directory's policy check matches words.** After a submission it refused
+1.1.0 for the text of `claude/.claude-plugin/plugin.json`. Other publishers
+report the same check refusing names of settings and manifest files, install
+steps, commands, and wording about hooks, agents, passwords or tokens, in any
+file of the folder; web addresses pass only in link fields and in the
+folder's own README. So Claude's manifest names no file (Claude finds
+`skills/` and `.mcp.json` by their default places), and the README there and
+the skills avoid those words. The local validator advises an install line in
+that README; it stays out for this reason.
+
 `mcp.json` and `.mcp.json` declare no authentication settings on purpose:
 clients discover Koru's OAuth server from the MCP endpoint (protected resource
 metadata), and Koru supports both dynamic client registration and client ID

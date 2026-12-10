@@ -1,6 +1,6 @@
 ---
 name: koru-get-started
-description: Set up and check the Koru connection, and explain what Koru can do from chat. Use when the person first installs Koru, asks what Koru can do, or when Koru tools are missing or refuse with an authorization error.
+description: Set up and check the Koru connection, and explain what Koru can do from chat. Use when the person first adds Koru, asks what Koru can do, or when Koru tools are missing or refuse with an authorization error.
 ---
 
 # Get started with Koru

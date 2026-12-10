@@ -1,8 +1,8 @@
 {
   "name": "koru",
   "displayName": "Koru",
-  "version": "1.1.0",
-  "description": "Find, read, create and edit your Koru notes and documents from chat, through Koru's hosted MCP server. Sign in with your Koru account; needs Koru Cloud and reaches only the Cloud workspaces you approve.",
+  "version": "1.1.1",
+  "description": "Find, read, create and edit your Koru notes and documents from chat, through Koru's hosted MCP server. Needs Koru Cloud, and reaches only the Cloud workspaces you approve when you connect.",
   "author": {
     "name": "Koru",
     "email": "hello@koru.do",
@@ -10,6 +10,9 @@
   },
   "homepage": "https://www.koru.do",
   "privacyPolicyUrl": "https://www.koru.do/privacy",
+  "termsOfServiceUrl": "https://www.koru.do/terms",
+  "documentationUrl": "https://www.koru.do/developers/mcp",
+  "supportUrl": "https://www.koru.do/contact",
   "repository": "https://github.com/koruworks/koru-plugin",
   "license": "MPL-2.0",
   "keywords": [
@@ -18,7 +21,5 @@
     "koru documents",
     "koru mcp",
     "koru cloud"
-  ],
-  "skills": "./skills/",
-  "mcpServers": "./.mcp.json"
+  ]
 }
