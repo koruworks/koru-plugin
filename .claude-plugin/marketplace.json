@@ -17,7 +17,7 @@
         "name": "Koru",
         "email": "hello@koru.do"
       },
-      "homepage": "https://www.koru.do/developers/mcp",
+      "homepage": "https://www.koru.do",
       "repository": "https://github.com/koruworks/koru-plugin",
       "license": "MPL-2.0",
       "category": "productivity"
