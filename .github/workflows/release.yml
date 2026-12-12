@@ -1,0 +1,65 @@
+# Checks every change, and publishes a release when a new version reaches main.
+#
+# A release is one version: raise `version` in the five manifests, merge, and
+# this publishes `v<version>` with the packaged plugin attached. A push that
+# does not change the version publishes nothing, because that release exists.
+name: Release
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: The manifests agree on the version
+        run: python3 scripts/check_versions.py
+      - name: The Claude folder is up to date
+        run: python3 scripts/sync_claude.py --check
+      - name: The package builds
+        run: python3 scripts/package.py
+
+  release:
+    needs: check
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Read the version
+        id: version
+        run: |
+          version="$(python3 scripts/check_versions.py)"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          if gh release view "v$version" >/dev/null 2>&1; then
+            echo "v$version is already released; nothing to publish."
+            echo "publish=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "publish=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Publish the release
+        if: steps.version.outputs.publish == 'true'
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          python3 scripts/package.py
+          sed "s/{version}/$VERSION/g" scripts/release_notes.md > "$RUNNER_TEMP/notes.md"
+          gh release create "v$VERSION" "dist/koru-$VERSION.zip" \
+            --target "$GITHUB_SHA" \
+            --title "Koru plugin $VERSION" \
+            --notes-file "$RUNNER_TEMP/notes.md" \
+            --generate-notes \
+            --latest
