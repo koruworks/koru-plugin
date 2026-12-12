@@ -79,8 +79,11 @@ claude/                            the plugin as Claude reads it: its manifest a
 .antigravity-plugin/plugin.json    Antigravity's own manifest: display name, logo and suggested prompts
 skills/                            koru-get-started, koru-capture, koru-find-and-update
 assets/                            logo, composer icon, and the logo on a white square for directories that ask for a background plate
-scripts/package.py                 builds dist/koru-<version>.zip for the OpenAI portal
+scripts/package.py                 builds dist/koru-<version>.zip for the OpenAI portal and the release
 scripts/sync_claude.py             refreshes the copies in claude/
+scripts/check_versions.py          checks the five manifests name one version
+scripts/release_notes.md           how each release's notes open
+.github/workflows/release.yml      checks every change; publishes a release when a new version reaches main
 ```
 
 The server's address is in four files because each client reads a different
@@ -134,14 +137,24 @@ together. `agy plugin validate .` passes with three warnings that
 1. Change the plugin, raise `version` in `plugin.json`,
    `claude/.claude-plugin/plugin.json`, `.claude-plugin/marketplace.json`,
    `.grok-plugin/plugin.json` and `.antigravity-plugin/plugin.json`.
+   `python scripts/check_versions.py` exits 1 when they disagree.
 2. `python scripts/sync_claude.py`, and commit what it changed in `claude/`.
    The Claude directory picks up new commits on `main` by itself.
-3. `python scripts/package.py` and upload `dist/koru-<version>.zip` as a new
-   version in the OpenAI plugin portal.
-4. Grok Build's marketplace moves its pin to a new commit by itself once the
+3. Merge to `main`. The Release workflow publishes `v<version>` on the
+   [releases page](https://github.com/koruworks/koru-plugin/releases) with
+   `koru-<version>.zip` attached, once per version: a push that does not
+   raise the version publishes nothing. Its notes open with
+   `scripts/release_notes.md`, followed by the changes GitHub lists.
+4. Download that ZIP from the release, or build it with
+   `python scripts/package.py`, and upload it as a new version in the OpenAI
+   plugin portal.
+5. Grok Build's marketplace moves its pin to a new commit by itself once the
    version changes.
-5. Tool changes on the server need no new release: clients list tools from the
+6. Tool changes on the server need no new release: clients list tools from the
    server.
+
+Every pull request runs the same three checks the release does: the versions
+agree, `claude/` is up to date, and the package builds.
 
 ## License
 
